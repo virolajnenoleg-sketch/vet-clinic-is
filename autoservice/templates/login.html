@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Вход — АвтоМастер{% endblock %}
+{% block body %}
+<div class="login-wrap">
+  <div class="card login-card">
+    <div class="brand" style="color:#14213d;padding-left:0"><div class="logo">🔧</div> АвтоМастер</div>
+    <h2>Вход для сотрудников</h2>
+    <div id="err" class="alert bad" style="display:none"></div>
+    <div class="field"><label for="login">Логин</label><input id="login" autocomplete="username" autofocus></div>
+    <div class="field"><label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password"></div>
+    <button class="btn primary" id="go" style="width:100%;justify-content:center">Войти</button>
+    <p class="hint mt">Клиентам вход не нужен: <a href="/">онлайн-запись</a> и страница заказа по ссылке доступны без регистрации.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/login.js') }}"></script>{% endblock %}

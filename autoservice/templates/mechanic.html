@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Механик — АвтоМастер{% endblock %}
+{% block body %}
+<div class="pub" style="max-width:1280px">
+  <div class="pubhead">
+    <div class="brand" style="color:#14213d;padding:0"><div class="logo">🔧</div> АвтоМастер · рабочее место механика</div>
+    <div class="row"><span id="who" class="muted"></span><button class="btn sm" id="logout">Выйти</button></div>
+  </div>
+  <div id="view"><p class="muted">Загрузка…</p></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/mechanic.js') }}"></script>{% endblock %}

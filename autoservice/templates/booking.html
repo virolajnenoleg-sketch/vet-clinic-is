@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Онлайн-запись — АвтоМастер{% endblock %}
+{% block body %}
+<div class="pub" id="pub" data-types='{{ serviceTypes|tojson|forceescape }}'>
+  <div class="pubhead">
+    <div class="brand" style="color:#14213d;padding:0"><div class="logo">🔧</div> АвтоМастер</div>
+    <div class="row"><span class="muted small">Воронеж · пн–сб 9:00–18:00 · +7(473)200-36-36</span><a class="btn sm" href="/login">Вход для сотрудников</a></div>
+  </div>
+  <div class="hero"><h1>Запишитесь на сервис онлайн</h1><p>Выберите удобные дату и время — регистрация и личный кабинет не нужны. Ход ремонта вы увидите по ссылке, которую мы отправим после приёмки.</p></div>
+  <div class="grid g2" style="grid-template-columns:3fr 2fr;align-items:start">
+    <div>
+      <div class="card mb"><h2>1. Дата визита</h2><div class="dates" id="dates"></div></div>
+      <div class="card mb"><h2>2. Время <span class="muted small" id="slotHint"></span></h2><div class="slots" id="slots"></div></div>
+      <div class="card" id="formCard"><h2>3. Ваши данные</h2>
+        <div id="formErr" class="alert bad" style="display:none"></div>
+        <div class="grid g2">
+          <div class="field"><label for="f-name">Имя</label><input id="f-name" placeholder="Иван Петров"></div>
+          <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" placeholder="+7(900)123-45-67" inputmode="tel"></div>
+          <div class="field"><label for="f-car">Автомобиль</label><input id="f-car" placeholder="Kia Rio, 2019"></div>
+          <div class="field"><label for="f-type">Вид услуги</label><select id="f-type"></select></div>
+        </div>
+        <div class="field"><label for="f-comment">Комментарий (необязательно)</label><textarea id="f-comment" placeholder="Что беспокоит в автомобиле?"></textarea></div>
+        <button class="btn primary" id="book" disabled>Записаться</button> <span class="muted small" id="chosen">Выберите дату и время</span>
+      </div>
+      <div class="card" id="doneCard" style="display:none"></div>
+    </div>
+    <div>
+      <div class="card mb"><h2>Статус ремонта</h2><p class="muted small">Вставьте ссылку на заказ, которую вам передал мастер-приёмщик.</p>
+        <div class="field"><input id="linkInput" placeholder="https://…/o/…"></div><button class="btn" id="openLink">Открыть заказ</button></div>
+      <div class="card"><h2>Отмена записи</h2><p class="muted small">Введите код отмены из подтверждения — время освободится для других клиентов.</p>
+        <div class="field"><input id="cancelCode" placeholder="Код отмены"></div><button class="btn danger" id="cancelBtn">Отменить запись</button></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js') }}"></script>{% endblock %}

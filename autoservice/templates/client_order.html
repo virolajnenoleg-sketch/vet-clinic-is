@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ваш заказ — АвтоМастер{% endblock %}
+{% block body %}
+<div class="pub" id="pub" data-token="{{ token }}">
+  <div class="pubhead"><div class="brand" style="color:#14213d;padding:0"><div class="logo">🔧</div> АвтоМастер</div><a class="btn sm" href="/">Онлайн-запись</a></div>
+  <div id="view"><p class="muted">Загрузка…</p></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/client.js') }}"></script>{% endblock %}

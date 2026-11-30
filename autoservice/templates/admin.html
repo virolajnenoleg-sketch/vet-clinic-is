@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Администратор — АвтоМастер{% endblock %}
+{% block body %}
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">🔧</div> АвтоМастер</div>
+    <a class="nav" href="#/dashboard" data-nav="dashboard">📊 Дашборд</a>
+    <a class="nav" href="#/orders" data-nav="orders">📋 Заказ-наряды</a>
+    <a class="nav" href="#/orders/new" data-nav="new">➕ Новый заказ</a>
+    <a class="nav" href="#/clients" data-nav="clients">👥 Клиенты и авто</a>
+    <a class="nav" href="#/bookings" data-nav="bookings">📅 Онлайн-записи</a>
+    <a class="nav" href="#/reports" data-nav="reports">📈 Отчёты</a>
+    <a class="nav" href="#/catalog" data-nav="catalog">📚 Прайс и склад</a>
+    <div class="who"><div id="who"></div><button class="btn sm" id="logout" style="margin-top:8px">Выйти</button></div>
+  </aside>
+  <main class="main" id="view"><p class="muted">Загрузка…</p></main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}
